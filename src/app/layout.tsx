@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, Outfit } from "next/font/google";
 import "./globals.css";
 import "./site.css";
 import { site } from "@/content/site";
@@ -23,6 +23,12 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-logo",
+  weight: ["500", "600"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -39,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${instrumentSans.variable} ${display.variable} ${instrumentSerif.variable}`}>
+    <html lang="en-GB" className={`${instrumentSans.variable} ${display.variable} ${instrumentSerif.variable} ${outfit.variable}`}>
       <body>{children}</body>
     </html>
   );

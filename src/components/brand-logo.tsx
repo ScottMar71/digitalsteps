@@ -86,12 +86,12 @@ export function Logo({
       <span className="logo-word" aria-hidden="true">
         {variant === "stack" ? (
           <>
-            digital
+            Digital
             <br />
-            steps
+            Steps
           </>
         ) : (
-          "digital steps"
+          "Digital Steps"
         )}
       </span>
     </span>
