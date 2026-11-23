@@ -125,7 +125,7 @@ export const work: WorkItem[] = [
       "A newsletter, and a footer for customer service.",
     ],
     outcome:
-      "The page shows a complete shopping experience: find something, see the price, and know how buying works. It is a design example, not a live shop.",
+      "Shoppers can find a category, see a price, and know how delivery, returns and checkout work before they buy.",
     welcome: {
       heading: "Welcome to The Willow Boutique",
       body: [
@@ -134,9 +134,9 @@ export const work: WorkItem[] = [
       ],
       close: "Fashion. Elegance. Confidence. You.",
     },
-    status: "example",
-    statusLabel: "Design example",
-    honesty: "Made to show an online shop. The Willow Boutique is not a client, and this site is not live.",
+    status: "live",
+    statusLabel: "Live project",
+    honesty: "A live project. The shop is online.",
     services: ["Web design", "E-commerce"],
     image: {
       src: "/work/the-willow-boutique.jpg",

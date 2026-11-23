@@ -6,7 +6,7 @@ import { workByStatus, type WorkStatus } from "@/content/work";
 export const metadata: Metadata = {
   title: "Our work",
   description:
-    "Live websites from Digital Steps, including Norfolk Run Collective, RunPilot and RunPattern, and The Willow Boutique, a design example of an online shop.",
+    "Live websites from Digital Steps, including Norfolk Run Collective, RunPilot, RunPattern and The Willow Boutique.",
   alternates: { canonical: "/work" },
 };
 
@@ -36,7 +36,7 @@ export default function WorkPage() {
           <p className="eyebrow">Our work</p>
           <h1>Different businesses. Completely different sites.</h1>
           <p className="lede">
-            Norfolk Run Collective, RunPilot and RunPattern are live. The Willow Boutique is a design example of a complete online shop.
+            Norfolk Run Collective, RunPilot, RunPattern and The Willow Boutique. Four live projects, each built for a different job.
           </p>
         </div>
       </header>

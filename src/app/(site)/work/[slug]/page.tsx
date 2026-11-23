@@ -52,7 +52,7 @@ export default async function CaseStudyPage({ params }: Params) {
               </a>
             ) : (
               <Link className="button" href="/contact">
-                Start a project like this
+                {item.status === "live" ? "Start a project" : "Start a project like this"}
               </Link>
             )}
             <Link className="button-quiet" href="/work">
