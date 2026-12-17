@@ -68,14 +68,17 @@ export const services = [
 
 export const addOns = [
   {
+    id: "recording",
     title: "Recorded walkthroughs",
     body: "A short recording of the live path, for people who missed the session and for new starters. Included in onboarding packs, and available alongside the other service lines.",
   },
   {
+    id: "guide",
     title: "Quick-reference guides",
     body: "One or two pages for a role, covering the tasks people actually repeat after go-live. Written to be used, not filed.",
   },
   {
+    id: "module",
     title: "Bespoke e-learning modules",
     body: "Self-paced modules when a rollout is larger than a live cohort can cover. Scoped per engagement, for the partner’s platform and roles.",
   },

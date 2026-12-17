@@ -954,6 +954,31 @@ select.input {
 
 /* Partnership models stay distinct without changing what each one means. */
 
+.addon-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-top: 3px solid var(--teal);
+}
+
+.addon-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 1.2rem;
+  background: linear-gradient(180deg, var(--teal-tint), rgba(240, 253, 250, 0));
+  border-bottom: 1px solid var(--line);
+}
+
+.addon-head h3 {
+  margin: 0;
+}
+
+.addon-card > p {
+  padding: 1rem 1.2rem 1.2rem;
+}
+
 .compare-white {
   border-top: 3px solid var(--teal);
 }

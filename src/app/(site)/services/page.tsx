@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AddonIcon } from "@/components/addon-icon";
 import { CtaBand } from "@/components/cta-band";
 import { ServiceKicker } from "@/components/service-icon";
 import { addOns, services } from "@/content/services";
@@ -74,7 +75,10 @@ export default function ServicesPage() {
           <div className="addon-grid">
             {addOns.map((item) => (
               <article key={item.title} className="addon-card reveal-self" data-reveal="">
-                <h3>{item.title}</h3>
+                <div className="addon-head">
+                  <AddonIcon id={item.id} />
+                  <h3>{item.title}</h3>
+                </div>
                 <p>{item.body}</p>
               </article>
             ))}
