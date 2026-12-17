@@ -1,33 +1,25 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans, Instrument_Serif, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./site.css";
 import { site } from "@/content/site";
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const display = Bricolage_Grotesque({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-serif",
-  weight: "400",
-  style: ["normal", "italic"],
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-logo",
-  weight: ["500", "600"],
-});
+export const viewport: Viewport = {
+  themeColor: "#0F172A",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -40,12 +32,14 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
+    title: `${site.name} · ${site.strapline}`,
+    description: site.description,
   },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={`${instrumentSans.variable} ${display.variable} ${instrumentSerif.variable} ${outfit.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${plusJakarta.variable}`}>
       <body>{children}</body>
     </html>
   );

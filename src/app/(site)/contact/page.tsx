@@ -6,8 +6,13 @@ import { isTopic } from "@/content/topics";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a website, branding, hosting or community project with Digital Steps. We reply within one working day.",
+    "Request a Digital Steps Partner Rate Card, or talk to us about a customer go-live, a fractional retainer, or train-the-trainer. We reply within one working day.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact · Digital Steps",
+    description: "Request the Partner Rate Card or start a conversation. UK and EMEA. Replies within one working day.",
+    url: "/contact",
+  },
 };
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
@@ -16,12 +21,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <header className="page-hero page-hero-compact">
+      <header className="page-hero">
         <div className="container">
           <p className="eyebrow">Contact</p>
-          <h1>Tell us what you need.</h1>
+          <h1>Start a conversation.</h1>
           <p className="lede">
-            A new site, a redesign, a brand, hosting, or a community project. We read every message and reply within {site.responseTime}.
+            Request the Partner Rate Card, tell us about an upcoming customer go-live, or ask about a retainer or
+            train-the-trainer. We reply within {site.responseTime}.
           </p>
         </div>
       </header>
@@ -31,18 +37,28 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <EnquiryForm defaultTopic={defaultTopic} />
           <aside className="contact-side" aria-label="How to reach us">
             <div>
-              <h2>What happens next</h2>
-              <p>We reply with a sensible shape for the work and, when we know enough, a price in writing. Nothing starts until you have agreed it.</p>
-            </div>
-            <div>
               <h2>Email</h2>
               <p>
                 <a href={`mailto:${site.email}`}>{site.email}</a>
               </p>
             </div>
             <div>
-              <h2>Where</h2>
-              <p>{site.areaDetail}</p>
+              <h2>Coverage</h2>
+              <p>{site.coverageDetail}</p>
+            </div>
+            <div>
+              <h2>What happens next</h2>
+              <p>
+                We reply within {site.responseTime}. If you asked for the Partner Rate Card, we send it by email. Where a
+                programme needs scoping, we suggest a short discovery call. Nothing is scheduled until you confirm it.
+              </p>
+            </div>
+            <div>
+              <h2>Useful to include</h2>
+              <p>
+                The service line you have in mind, whether delivery should be white-label or co-branded, the timing of
+                the next go-live, and who the learners are.
+              </p>
             </div>
           </aside>
         </div>

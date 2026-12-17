@@ -1,54 +1,57 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand-logo";
-import { BRAND_LOGO } from "@/lib/brand";
-import { footerLinks, footerServices, site } from "@/content/site";
+import { Logo } from "@/components/logo";
+import { footerLegal, nav, site } from "@/content/site";
 
 export function SiteFooter() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Logo variant={BRAND_LOGO} tone="paper" />
-            <p className="footer-lead">
-              <strong>{site.proposition}</strong>
-              {site.propositionDetail}
-            </p>
-            <p>
+            <Link href="/" aria-label="Digital Steps, home">
+              <Logo tone="dark" />
+            </Link>
+            <p className="footer-lead">{site.strapline}</p>
+            <p className="footer-meta">
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <br />
-              {site.area}
+              {site.coverageDetail}
             </p>
           </div>
-          <nav aria-label="Services">
-            <h2>Services</h2>
+          <nav aria-label="Pages">
+            <h2>Pages</h2>
             <ul>
-              {footerServices.map((item) => (
+              {nav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
-          <nav aria-label="Studio">
-            <h2>Studio</h2>
+          <nav aria-label="Company">
+            <h2>Company</h2>
             <ul>
-              {footerLinks.map((item) => (
+              {footerLegal.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
+              <li>
+                <a href={site.linkedin} rel="noopener noreferrer" target="_blank">
+                  LinkedIn
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
         <div className="footer-bottom">
           <span>
-            {site.name} · {site.areaShort}
+            © {year} {site.name}
           </span>
-          <Link className="footer-quiet" href="/vision">
-            Our vision
-          </Link>
-          <span>No templates. No shortcuts.</span>
+          <span>{site.coverage}</span>
         </div>
       </div>
     </footer>

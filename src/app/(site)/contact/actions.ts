@@ -6,7 +6,7 @@ import { isTopic, topics } from "@/content/topics";
 export type EnquiryState = {
   status: "idle" | "ok" | "error";
   message?: string;
-  errors?: Partial<Record<"name" | "email" | "phone" | "topic" | "message", string>>;
+  errors?: Partial<Record<"name" | "email" | "phone" | "organisation" | "topic" | "message", string>>;
   values?: Record<string, string>;
 };
 
@@ -24,8 +24,8 @@ function rateLimited(key: string) {
 }
 
 function text(fd: FormData, key: string) {
-  const v = fd.get(key);
-  return typeof v === "string" ? v.trim() : "";
+  const value = fd.get(key);
+  return typeof value === "string" ? value.trim() : "";
 }
 
 export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<EnquiryState> {
@@ -33,30 +33,35 @@ export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<En
     name: text(fd, "name"),
     email: text(fd, "email"),
     phone: text(fd, "phone"),
+    organisation: text(fd, "organisation"),
     topic: text(fd, "topic"),
     message: text(fd, "message"),
   };
 
-  // Spam checks: a hidden field humans never see, and a minimum time on page.
-  if (text(fd, "website")) return { status: "ok" };
+  // A filled honeypot is treated as success so automated posts learn nothing.
+  if (text(fd, "company_url")) return { status: "ok" };
+
+  const errors: EnquiryState["errors"] = {};
+  if (values.name.length < 2) errors.name = "Enter your name.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
+    errors.email = "Enter a work email address so we can reply.";
+  }
+  if (values.phone && values.phone.replace(/\D/g, "").length < 7) {
+    errors.phone = "Check the phone number, or leave it blank.";
+  }
+  if (values.organisation.length < 2) errors.organisation = "Enter your organisation.";
+  if (!isTopic(values.topic)) errors.topic = "Choose what this enquiry is about.";
+  if (values.message.length > 4000) errors.message = "Keep the message under 4,000 characters.";
+  if (Object.keys(errors).length) return { status: "error", errors, values };
+
+  // Valid posts that arrive immediately are almost certainly automated.
   const started = Number(text(fd, "startedAt"));
   if (started && Date.now() - started < MIN_SECONDS_ON_PAGE * 1000) return { status: "ok" };
 
-  const errors: EnquiryState["errors"] = {};
-  if (values.name.length < 2) errors.name = "Please tell us your name.";
-  if (!values.email && !values.phone) {
-    errors.email = "Please add an email address or a phone number so we can reply.";
-  } else if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-    errors.email = "That email address does not look right. Please check it.";
-  }
-  if (!isTopic(values.topic)) errors.topic = "Please choose what this is about.";
-  if (values.message.length > 4000) errors.message = "Please keep your message under 4,000 characters.";
-  if (Object.keys(errors).length) return { status: "error", errors, values };
-
-  if (rateLimited(values.email || values.phone)) {
+  if (rateLimited(values.email)) {
     return {
       status: "error",
-      message: `We have had a few messages from this address in a short time. Please email ${site.email} instead.`,
+      message: `We have had several messages from this address in a short time. Please email ${site.email} instead.`,
       values,
     };
   }
@@ -72,12 +77,13 @@ export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<En
     };
   }
 
-  const topicLabel = topics.find((t) => t.value === values.topic)?.label ?? values.topic;
+  const topicLabel = topics.find((topic) => topic.value === values.topic)?.label ?? values.topic;
   const body = [
     `Name: ${values.name}`,
-    `Email: ${values.email || "not given"}`,
+    `Organisation: ${values.organisation}`,
+    `Email: ${values.email}`,
     `Phone: ${values.phone || "not given"}`,
-    `About: ${topicLabel}`,
+    `Enquiry: ${topicLabel}`,
     "",
     values.message || "(no message)",
   ].join("\n");
@@ -89,8 +95,8 @@ export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<En
       body: JSON.stringify({
         from,
         to: [to],
-        reply_to: values.email || undefined,
-        subject: `Enquiry: ${topicLabel} — ${values.name}`,
+        reply_to: values.email,
+        subject: `Partner enquiry: ${topicLabel} — ${values.organisation}`,
         text: body,
       }),
     });
@@ -99,7 +105,7 @@ export async function sendEnquiry(_prev: EnquiryState, fd: FormData): Promise<En
     console.error("Enquiry send failed", err);
     return {
       status: "error",
-      message: `Sorry, the message did not send. Please try again, or email ${site.email} directly.`,
+      message: `The message did not send. Please try again, or email ${site.email} directly.`,
       values,
     };
   }

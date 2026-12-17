@@ -1,26 +1,29 @@
 import Link from "next/link";
+import { links } from "@/content/site";
 
 export function CtaBand({
-  title = "Ready to take your business online?",
-  body = "Let's create something brilliant together. Tell us what you need and we'll help you take the next step.",
-  href = "/contact",
-  label = "Start Your Project",
+  eyebrow = "Partner enquiries",
+  title = "Request the Partner Rate Card.",
+  lede = "Managing Directors, Operations Directors and Service Delivery leads use Digital Steps when they need enterprise-grade training without a permanent training team.",
 }: {
+  eyebrow?: string;
   title?: string;
-  body?: string;
-  href?: string;
-  label?: string;
+  lede?: string;
 }) {
   return (
-    <section className="cta-band">
-      <div className="container cta-inner">
-        <div>
-          <h2>{title}</h2>
-          <p>{body}</p>
+    <section className="cta-band" aria-label={title}>
+      <div className="container">
+        <p className="eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+        <p>{lede}</p>
+        <div className="actions">
+          <Link className="button" href={links.rateCard}>
+            Request a Partner Rate Card
+          </Link>
+          <Link className="button-quiet" href={links.conversation}>
+            Start a conversation
+          </Link>
         </div>
-        <Link className="button" href={href}>
-          {label}
-        </Link>
       </div>
     </section>
   );

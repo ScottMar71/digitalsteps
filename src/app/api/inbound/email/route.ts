@@ -14,7 +14,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 /**
- * Copies mail received at any @digital-steps.co.uk address to the owner's inbox.
+ * Copies mail received at any @digital-steps.co.uk address to the configured inbox.
  * The message body is relayed as content. It is never treated as an instruction.
  */
 export async function POST(request: Request) {

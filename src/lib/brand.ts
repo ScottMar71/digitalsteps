@@ -1,18 +1,17 @@
-export type LogoVariant = "rise" | "stack" | "tile";
-
-/** Site-wide logo. Option C "Tile" was chosen; the alternatives remain previewable at /brand. */
-export const BRAND_LOGO: LogoVariant = "tile";
-
+/** Precision Slate & Teal. Text teal is the darker hover shade so small type meets contrast. */
 export const BRAND = {
   name: "Digital Steps",
-  strapline: "Beautiful websites. Brilliant branding. Straightforward support.",
+  strapline: "Your partner in technology training, enablement and adoption.",
   colours: {
-    paper: "#F6F3EC",
-    paper2: "#EDE9DF",
-    line: "#DAD5C8",
-    ink: "#1C1C1A",
-    inkSoft: "#5B5A55",
-    ember: "#E2561F",
-    emberDeep: "#B83E0F",
+    ink: "#0F172A",
+    teal: "#0D9488",
+    tealDeep: "#0F766E",
+    tealTint: "#F0FDFA",
+    tealOnDark: "#14B8A6",
+    white: "#FFFFFF",
+    slate: "#F8FAFC",
+    line: "#E2E8F0",
+    body: "#334155",
+    muted: "#475569",
   },
 } as const;

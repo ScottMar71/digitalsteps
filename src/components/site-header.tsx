@@ -1,18 +1,16 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand-logo";
+import { Logo } from "@/components/logo";
 import { MobileNav, NavLinks } from "@/components/nav-links";
-import { BRAND_LOGO } from "@/lib/brand";
-import { nav } from "@/content/site";
 
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-row">
-        <Link href="/" className="header-logo" aria-label="Digital Steps home">
-          <Logo variant={BRAND_LOGO} />
+        <Link href="/" className="header-logo" aria-label="Digital Steps, home">
+          <Logo />
         </Link>
         <NavLinks />
-        <MobileNav items={nav} />
+        <MobileNav />
       </div>
     </header>
   );

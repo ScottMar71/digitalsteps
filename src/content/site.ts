@@ -1,53 +1,39 @@
 /**
- * Site-wide facts. Everything a visitor can read about the business lives here.
+ * Public facts about Digital Steps. Partner rates are never published here.
  */
 export const site = {
   name: "Digital Steps",
-  owner: "Scott Maryan",
   url: "https://digital-steps.co.uk",
-  strapline: "Beautiful websites. Brilliant branding. Straightforward support.",
-  proposition: "Smarter Digital. Stronger Businesses.",
-  propositionDetail:
-    "Beautiful websites, intelligent applications and AI-powered solutions. Everything you need to build, innovate and grow your business.",
+  strapline: "Your partner in technology training, enablement and adoption.",
   description:
-    "Digital Steps is a website design, branding and hosting studio in Norfolk and Suffolk. Bespoke websites for small businesses, independents, start-ups and community organisations, at sensible prices.",
+    "Digital Steps is the outsourced training arm for SaaS, CCaaS and UCaaS channel partners. We deliver white-label or co-branded customer onboarding, role-based training and partner enablement, on-site in the UK and live across EMEA.",
   email: "support@digital-steps.co.uk",
   linkedin: "https://www.linkedin.com/in/scott-maryan-91908556/",
-  area: "Norfolk and Suffolk, England",
-  areaShort: "Norfolk & Suffolk",
-  areaDetail: "Based in Norfolk and Suffolk. Working with businesses and community groups across the UK.",
+  coverage: "UK & EMEA",
+  coverageDetail: "UK on-site delivery and remote live delivery across EMEA.",
   responseTime: "one working day",
-  founderFirstName: "Scott",
   policies: {
     cancellationNotice: "24 hours",
     invoiceDays: 14,
+    retainerNotice: "one month",
   },
 } as const;
 
-export const serviceNav = [
-  { href: "/web-design", label: "Web design", note: "Sites designed around the business" },
-  { href: "/hosting", label: "Hosting and support", note: "Care after launch" },
-  { href: "/community", label: "Community", note: "Clubs, charities and independents" },
-] as const;
+export const links = {
+  rateCard: "/contact?topic=rate-card",
+  conversation: "/contact?topic=general",
+  contact: "/contact",
+  services: "/services",
+} as const;
 
 export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/pricing", label: "Packages" },
-  { href: "/about", label: "About" },
-] as const;
-
-export const footerServices = [
-  { href: "/web-design", label: "Web design" },
-  { href: "/hosting", label: "Hosting & support" },
-  { href: "/community", label: "Community projects" },
-  { href: "/pricing", label: "Packages & pricing" },
-  { href: "/work", label: "Our work" },
-] as const;
-
-export const footerLinks = [
+  { href: "/services", label: "Services" },
+  { href: "/how-we-partner", label: "How We Partner" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+export const footerLegal = [
   { href: "/privacy", label: "Privacy" },
   { href: "/cookies", label: "Cookies" },
   { href: "/terms", label: "Terms" },

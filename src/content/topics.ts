@@ -1,14 +1,13 @@
 export const topics = [
-  { value: "website", label: "A new website" },
-  { value: "redesign", label: "A website redesign" },
-  { value: "branding", label: "Branding" },
-  { value: "hosting", label: "Hosting and support" },
-  { value: "community", label: "A community project" },
-  { value: "other", label: "Something else" },
+  { value: "rate-card", label: "Request Partner Rate Card" },
+  { value: "go-live", label: "Upcoming Customer Go-Live" },
+  { value: "retainer", label: "Fractional Retainer" },
+  { value: "enablement", label: "Partner Team Enablement / Train-the-Trainer" },
+  { value: "general", label: "General Enquiry" },
 ] as const;
 
 export type Topic = (typeof topics)[number]["value"];
 
 export function isTopic(value: string | undefined): value is Topic {
-  return topics.some((t) => t.value === value);
+  return topics.some((topic) => topic.value === value);
 }

@@ -1,70 +1,82 @@
-export type StudioService = {
-  href: string;
-  kicker: string;
-  title: string;
-  body: string;
-  points: string[];
-  image?: string;
-  panel: "moss" | "ink" | "steel" | "sand" | "wine" | "forest" | "dusk";
-};
-
-export const services: StudioService[] = [
+export const services = [
   {
-    href: "/web-design",
-    kicker: "01",
-    title: "Web design",
-    body: "Bespoke websites designed around the business, its customers and the job the site has to do.",
-    points: ["Business websites", "Portfolios", "Start-ups", "Landing pages", "Redesigns"],
-    image: "/work/norfolk-run-collective.jpg",
-    panel: "steel",
+    id: "on-demand",
+    number: "01",
+    title: "On-Demand Deployment Training",
+    short: "On-demand",
+    summary:
+      "Half-day and full-day live remote sessions across EMEA, or UK on-site sessions, for end users, supervisors and administrators. Book a session against a customer go-live. There is no minimum commitment.",
+    fit: "A single customer is about to go live and a retainer is more than you need.",
+    includes: [
+      "A half-day or full-day live session",
+      "Remote delivery across EMEA, or on-site in the UK",
+      "A role-based agenda for end users, supervisors or administrators",
+      "Delivery in the partner’s or the customer’s own environment",
+      "Scheduling against a named go-live, with no minimum commitment",
+    ],
   },
   {
-    href: "/hosting#support",
-    kicker: "02",
-    title: "Support",
-    body: "Updates, changes and technical help, explained without the jargon.",
-    points: ["Content changes", "Maintenance", "Straight answers"],
-    panel: "sand",
+    id: "onboarding-packs",
+    number: "02",
+    title: "Turnkey Customer Onboarding Packs",
+    short: "Onboarding packs",
+    summary:
+      "A fixed-scope pack for one deployment: discovery, a tailored agenda, live admin and end-user sessions, a recorded walkthrough, a quick-reference guide and a feedback summary. Partners quote the pack straight into a bid at a margin.",
+    fit: "You want a defined scope you can place into a customer proposal.",
+    includes: [
+      "Discovery to confirm roles, workflows and what good adoption looks like",
+      "A tailored agenda for that customer",
+      "A live administrator session and a live end-user session",
+      "A recorded walkthrough for people who could not attend",
+      "A quick-reference guide for the tasks each role repeats",
+      "A feedback summary you can share with the customer",
+    ],
   },
   {
-    href: "/hosting",
-    kicker: "03",
-    title: "Hosting",
-    body: "Secure hosting, SSL, domains, email forwarding and backups, looked after properly.",
-    points: ["SSL", "Backups", "Domains and email"],
-    panel: "ink",
+    id: "fractional",
+    number: "03",
+    title: "Fractional Training Partner",
+    short: "Fractional partner",
+    summary:
+      "Monthly allocated training days, priority scheduling and ongoing collateral updates. Digital Steps becomes your outsourced training department, without permanent headcount.",
+    fit: "Deployments are regular and you want training capacity without a hire.",
+    includes: [
+      "An agreed number of training days each month",
+      "Priority scheduling around your deployment calendar",
+      "A single point of contact for bookings",
+      "Ongoing updates to the collateral your team reuses",
+      "Capacity that scales with the pipeline, not a permanent salary",
+    ],
   },
   {
-    href: "/community",
-    kicker: "04",
-    title: "Local community",
-    body: "Clubs, pubs, charities and independents. Getting smaller organisations online is part of the work, not a side note.",
-    points: ["Sports clubs", "Hospitality", "Charities"],
-    image: "/work/norfolk-run-collective.jpg",
-    panel: "forest",
+    id: "train-the-trainer",
+    number: "04",
+    title: "Partner Team Enablement & Train-the-Trainer",
+    short: "Train-the-trainer",
+    summary:
+      "Upskilling for your own engineers, customer success managers and sales teams: structured handovers, role-based demonstrations and adoption-focused delivery.",
+    fit: "Your own people should run the next handover with a consistent method.",
+    includes: [
+      "A structured handover method for engineers",
+      "Role-based demonstration practice for sales",
+      "Adoption-focused delivery for customer success",
+      "Train-the-trainer so your team can repeat the session",
+      "Practical work in your own environment, not a generic slide deck",
+    ],
   },
-  {
-    href: "/pricing",
-    kicker: "05",
-    title: "Affordable websites",
-    body: "Professional websites without the agency price tag. A written price before anything starts.",
-    points: ["Clear packages", "Sensible prices", "No surprise extras"],
-    panel: "wine",
-  },
-];
-
-export const projectSteps = [
-  ["01", "Listen", "What the business does, who it is for, and what the site has to make easier."],
-  ["02", "Shape", "Structure, words and a direction before anything is decorated."],
-  ["03", "Design", "A site that could only belong to this business. Desktop and phone, together."],
-  ["04", "Hand over", "Launch, a walkthrough, and thirty days to adjust the things real use reveals."],
 ] as const;
 
-export const reasons = [
-  { title: "Bespoke, never a template", body: "Every site is designed around the business in front of us. There is no house layout we drop people into." },
-  { title: "Prices you can see", body: "Packages are plain, and the figure is confirmed in writing before work starts. Affordable means excellent value." },
-  { title: "One person, start to finish", body: "You deal with Scott. The same person who scopes the work designs it, builds it and explains it." },
-  { title: "Everything in one place", body: "Design, brand, hosting, domain, email and the updates that come afterwards. You do not have to assemble a team." },
-  { title: "Support when you need it", body: "A change of opening hours should not require a ticket system. Ask, and it gets done in plain English." },
-  { title: "Community, on purpose", body: "Clubs, charities and independents are a real part of the studio, not a page we filled to look local." },
+export const addOns = [
+  {
+    title: "Recorded walkthroughs",
+    body: "A short recording of the live path, for people who missed the session and for new starters. Included in onboarding packs, and available alongside the other service lines.",
+  },
+  {
+    title: "Quick-reference guides",
+    body: "One or two pages for a role, covering the tasks people actually repeat after go-live. Written to be used, not filed.",
+  },
+  {
+    title: "Bespoke e-learning modules",
+    body: "Self-paced modules when a rollout is larger than a live cohort can cover. Scoped per engagement, for the partner’s platform and roles.",
+  },
 ] as const;
