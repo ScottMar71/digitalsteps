@@ -46,7 +46,7 @@ export default function CookiesPage() {
 
           <h2>Other websites</h2>
           <p>
-            Links from this site, including LinkedIn, go to other websites. Those sites have their own cookie notices.
+            If a page links to another website, that site has its own cookie notice.
           </p>
 
           <h2>If this changes</h2>

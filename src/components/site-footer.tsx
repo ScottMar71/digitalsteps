@@ -38,12 +38,6 @@ export function SiteFooter() {
                   <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
-              <li>
-                <a href={site.linkedin} rel="noopener noreferrer" target="_blank">
-                  LinkedIn
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </li>
             </ul>
           </nav>
         </div>

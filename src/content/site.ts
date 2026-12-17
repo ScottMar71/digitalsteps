@@ -8,7 +8,6 @@ export const site = {
   description:
     "Digital Steps is the outsourced training arm for SaaS, CCaaS and UCaaS channel partners. We deliver white-label or co-branded customer onboarding, role-based training and partner enablement, on-site in the UK and live across EMEA.",
   email: "support@digital-steps.co.uk",
-  linkedin: "https://www.linkedin.com/in/scott-maryan-91908556/",
   coverage: "UK & EMEA",
   coverageDetail: "UK on-site delivery and remote live delivery across EMEA.",
   responseTime: "one working day",

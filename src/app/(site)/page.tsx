@@ -20,7 +20,6 @@ const jsonLd = {
   email: site.email,
   description: site.description,
   areaServed: ["United Kingdom", "EMEA"],
-  sameAs: [site.linkedin],
   knowsAbout: [
     "SaaS training",
     "CCaaS training",
