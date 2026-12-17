@@ -35,7 +35,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section className="contact-wrap">
         <div className="container contact-grid">
           <EnquiryForm defaultTopic={defaultTopic} />
-          <aside className="contact-side" aria-label="How to reach us">
+          <aside className="contact-side reveal-self" data-reveal="" aria-label="How to reach us">
             <div>
               <h2>Email</h2>
               <p>

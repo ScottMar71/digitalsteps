@@ -30,7 +30,7 @@ export function EnquiryForm({ defaultTopic = "" }: { defaultTopic?: string }) {
   }
 
   return (
-    <form action={action} className="form" noValidate>
+    <form action={action} className="form reveal-self" data-reveal="" noValidate>
       {state.message ? (
         <div className="notice" role="alert">
           <p>{state.message}</p>

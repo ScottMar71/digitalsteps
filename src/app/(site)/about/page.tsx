@@ -29,7 +29,7 @@ export default function AboutPage() {
 
       <section className="section">
         <div className="container about-layout">
-          <div className="prose">
+          <div className="prose reveal-group" data-reveal="">
           <p>
             Digital Steps is a specialist B2B training and enablement company working with SaaS, CCaaS and UCaaS channel
             partners across the UK and EMEA.
@@ -47,28 +47,34 @@ export default function AboutPage() {
             administrators, equip your own teams through train-the-trainer programmes, and create practical onboarding
             assets that drive lasting platform adoption.
           </p>
-          <p>
-            Our approach is built on more than 16 years of senior leadership in learning, customer enablement and
-            adoption across enterprise cloud contact centre, unified communications and B2B SaaS environments. We combine
-            commercial channel awareness with clear, structured teaching — turning complex platforms into everyday tools
-            customers actually use.
+          <p className="experience">
+            <span className="experience-figure" aria-hidden="true">
+              16+
+            </span>
+            <span>
+              Our approach is built on more than 16 years of senior leadership in learning, customer enablement and
+              adoption across enterprise cloud contact centre, unified communications and B2B SaaS environments. We
+              combine commercial channel awareness with clear, structured teaching — turning complex platforms into
+              everyday tools customers actually use.
+            </span>
           </p>
           </div>
           <EditorialImage
             src="/images/editorial-workshop.jpg"
             alt="A small group in a workshop, gathered around a table as a facilitator points to a laptop."
             sizes="(max-width: 800px) calc(100vw - 2rem), 34rem"
+            reveal
           />
         </div>
       </section>
 
       <section className="section section-alt" aria-labelledby="work-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">How we work</p>
             <h2 id="work-title">How we work</h2>
           </div>
-          <div className="principle-grid">
+          <div className="principle-grid reveal-fade" data-reveal="">
             {principles.map((item) => (
               <article key={item.title} className="principle">
                 <h3>{item.title}</h3>

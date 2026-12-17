@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { CompareMark } from "@/components/compare-mark";
 import { ServiceKicker } from "@/components/service-icon";
 import { partnerModels } from "@/content/partner";
 import { services } from "@/content/services";
@@ -35,19 +36,26 @@ export default function HowWePartnerPage() {
 
       <section className="section" aria-labelledby="models-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">Two models</p>
             <h2 id="models-title">White-label or co-branded</h2>
             <p>Pick the one the customer, and the bid, actually need. You can use both across a book of business.</p>
           </div>
           <div className="compare-grid">
             {partnerModels.map((model) => (
-              <article key={model.title} className="compare-card">
+              <article
+                key={model.title}
+                className={`compare-card reveal-self ${model.title === "White-label" ? "compare-white" : "compare-co"}`}
+                data-reveal=""
+              >
                 <h3>{model.title}</h3>
                 <p>{model.lede}</p>
                 <ul>
                   {model.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point}>
+                      <CompareMark />
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -58,7 +66,7 @@ export default function HowWePartnerPage() {
 
       <section className="section section-alt" aria-labelledby="engage-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">Ways to engage</p>
             <h2 id="engage-title">Start with one go-live, or put the capacity on retainer.</h2>
             <p>
@@ -68,7 +76,7 @@ export default function HowWePartnerPage() {
           </div>
           <div className="service-grid">
             {services.map((service) => (
-              <article key={service.id} className="service-card">
+              <article key={service.id} className="service-card reveal-self" data-reveal="">
                 <ServiceKicker id={service.id} number={service.number} />
                 <h3>{service.title}</h3>
                 <p>{service.fit}</p>
@@ -83,11 +91,11 @@ export default function HowWePartnerPage() {
 
       <section className="section" aria-labelledby="protect-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">What stays yours</p>
             <h2 id="protect-title">The relationship, the margin, and the rate card.</h2>
           </div>
-          <ul className="plain-list">
+          <ul className="plain-list reveal-fade" data-reveal="">
             <li>You remain the commercial lead. We do not contact your customer except as you direct.</li>
             <li>You keep the commercial lead, including how the customer is invoiced. The margin on training sits with you.</li>
             <li>Partner rates are confidential. We send the Partner Rate Card to the work email you give us, and we do not publish rates.</li>

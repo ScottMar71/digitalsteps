@@ -12,7 +12,7 @@ export function CtaBand({
 }) {
   return (
     <section className="cta-band" aria-label={title}>
-      <div className="container">
+      <div className="container reveal-group" data-reveal="">
         <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
         <p>{lede}</p>

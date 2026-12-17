@@ -42,7 +42,7 @@ export default function ServicesPage() {
       <section className="section">
         <div className="container detail-stack">
           {services.map((service) => (
-            <article key={service.id} id={service.id} className="detail-block">
+            <article key={service.id} id={service.id} className="detail-block reveal-self" data-reveal="">
               <ServiceKicker id={service.id} number={service.number} />
               <h2>{service.title}</h2>
               <p className="summary">{service.summary}</p>
@@ -63,7 +63,7 @@ export default function ServicesPage() {
 
       <section className="section section-alt" aria-labelledby="addons-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">Optional</p>
             <h2 id="addons-title">Add-ons</h2>
             <p>
@@ -73,7 +73,7 @@ export default function ServicesPage() {
           </div>
           <div className="addon-grid">
             {addOns.map((item) => (
-              <article key={item.title} className="addon-card">
+              <article key={item.title} className="addon-card reveal-self" data-reveal="">
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
               </article>

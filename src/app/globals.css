@@ -151,7 +151,11 @@ p {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease),
+    color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
 }
 
 .button {
@@ -164,6 +168,7 @@ p {
   background: #1e293b;
   border-color: #1e293b;
   color: var(--white);
+  box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.7);
 }
 
 .button-quiet {
@@ -251,9 +256,13 @@ p {
     scroll-behavior: auto;
   }
 
-  .button,
-  .button-quiet {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

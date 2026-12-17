@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { EditorialImage } from "@/components/editorial-image";
+import { CompareMark } from "@/components/compare-mark";
 import { ServiceKicker } from "@/components/service-icon";
 import { channelGap, guardrails, partnerModels } from "@/content/partner";
 import { services } from "@/content/services";
@@ -63,7 +64,7 @@ export function HomePage() {
 
       <section className="section section-alt" aria-labelledby="gap-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">The channel gap</p>
             <h2 id="gap-title">Why partners bring us in</h2>
             <p>
@@ -74,7 +75,7 @@ export function HomePage() {
           </div>
           <div className="gap-grid">
             {channelGap.map((item) => (
-              <article key={item.number} className="gap-card">
+              <article key={item.number} className="gap-card reveal-self" data-reveal="">
                 <p className="index">{item.number}</p>
                 <h3>{item.title}</h3>
                 <p>{item.body}</p>
@@ -86,7 +87,7 @@ export function HomePage() {
 
       <section className="section" id="services" aria-labelledby="services-title">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head reveal-group" data-reveal="">
             <p className="eyebrow">Services</p>
             <h2 id="services-title">Four service lines</h2>
             <p>
@@ -96,7 +97,7 @@ export function HomePage() {
           </div>
           <div className="service-grid">
             {services.map((service) => (
-              <article key={service.id} className="service-card">
+              <article key={service.id} className="service-card reveal-self" data-reveal="">
                 <ServiceKicker id={service.id} number={service.number} />
                 <h3>{service.title}</h3>
                 <p>{service.summary}</p>
@@ -112,7 +113,7 @@ export function HomePage() {
       <section className="section section-alt" id="how-we-partner" aria-labelledby="models-title">
         <div className="container">
           <div className="with-visual">
-            <div className="section-head">
+            <div className="section-head reveal-group" data-reveal="">
               <p className="eyebrow">Partnership</p>
               <h2 id="models-title">White-label or co-branded</h2>
               <p>
@@ -124,16 +125,24 @@ export function HomePage() {
               src="/images/brand-steps-light.jpg"
               alt="Three isometric steps in ink navy, slate and teal on a pale grid."
               sizes="(max-width: 800px) calc(100vw - 2rem), 32rem"
+              reveal
             />
           </div>
           <div className="compare-grid">
             {partnerModels.map((model) => (
-              <article key={model.title} className="compare-card">
+              <article
+                key={model.title}
+                className={`compare-card reveal-self ${model.title === "White-label" ? "compare-white" : "compare-co"}`}
+                data-reveal=""
+              >
                 <h3>{model.title}</h3>
                 <p>{model.lede}</p>
                 <ul>
                   {model.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point}>
+                      <CompareMark />
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
               </article>
@@ -145,7 +154,7 @@ export function HomePage() {
       <section className="section" aria-labelledby="delivery-title">
         <div className="container">
           <div className="with-visual">
-            <div className="section-head">
+            <div className="section-head reveal-group" data-reveal="">
               <p className="eyebrow">Delivery</p>
               <h2 id="delivery-title">Delivery guardrails</h2>
               <p>Live teaching, in small groups, on the platform your customer has actually bought.</p>
@@ -154,9 +163,10 @@ export function HomePage() {
               src="/images/editorial-remote-training.jpg"
               alt="A trainer speaking during a live remote session, with a laptop and microphone on the desk."
               sizes="(max-width: 800px) calc(100vw - 2rem), 32rem"
+              reveal
             />
           </div>
-          <ul className="guardrails">
+          <ul className="guardrails reveal-fade" data-reveal="">
             {guardrails.map((item) => (
               <li key={item.title}>
                 <h3>{item.title}</h3>

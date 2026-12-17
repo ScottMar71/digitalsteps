@@ -7,6 +7,8 @@ type EditorialImageProps = {
   preload?: boolean;
   tone?: "light" | "dark";
   sizes?: string;
+  /** Fade the picture in once, when it reaches the viewport. */
+  reveal?: boolean;
 };
 
 /**
@@ -19,9 +21,11 @@ export function EditorialImage({
   preload = false,
   tone = "light",
   sizes = "(max-width: 800px) calc(100vw - 2rem), 36rem",
+  reveal = false,
 }: EditorialImageProps) {
+  const toneClass = tone === "dark" ? "editorial editorial-dark" : "editorial";
   return (
-    <figure className={tone === "dark" ? "editorial editorial-dark" : "editorial"}>
+    <figure className={reveal ? `${toneClass} reveal-self` : toneClass} data-reveal={reveal ? "" : undefined}>
       <Image
         src={src}
         alt={alt}

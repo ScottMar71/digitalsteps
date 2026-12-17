@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-grid">
+        <div className="footer-grid reveal-group" data-reveal="">
           <div>
             <Link href="/" aria-label="Digital Steps, home">
               <Logo tone="dark" />
