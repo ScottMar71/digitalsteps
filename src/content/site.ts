@@ -27,6 +27,7 @@ export const links = {
 } as const;
 
 export const nav = [
+  { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/how-we-partner", label: "How We Partner" },
   { href: "/about", label: "About" },

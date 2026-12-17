@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { links, nav } from "@/content/site";
 
 function isCurrent(path: string, href: string) {
+  if (href === "/") return path === "/";
   return path === href || path.startsWith(`${href}/`);
 }
 
@@ -101,9 +102,6 @@ export function MobileNav() {
         ? createPortal(
             <div ref={sheetRef} id={menuId} className="nav-sheet" role="dialog" aria-modal="true" aria-label="Menu">
               <nav aria-label="Primary">
-                <Link href="/" aria-current={path === "/" ? "page" : undefined}>
-                  Home
-                </Link>
                 {nav.map((item) => (
                   <Link key={item.href} href={item.href} aria-current={isCurrent(path, item.href) ? "page" : undefined}>
                     {item.label}
