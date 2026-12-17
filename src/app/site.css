@@ -408,6 +408,17 @@
   background: var(--teal);
 }
 
+.compare-card li {
+  padding-left: 1.65rem;
+}
+
+.compare-card li::before {
+  top: 1.12rem;
+  width: 0.95rem;
+  height: 4px;
+  border-radius: 999px;
+}
+
 .guardrails {
   display: grid;
   margin: 0;
