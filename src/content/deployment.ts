@@ -31,5 +31,3 @@ export const deploymentSteps = [
     body: "For the partner to share with the customer.",
   },
 ] as const;
-
-export type DeploymentStepId = (typeof deploymentSteps)[number]["id"];
