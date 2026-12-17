@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { DeploymentExample } from "@/components/deployment-example";
 import { EditorialImage } from "@/components/editorial-image";
 import { CompareMark } from "@/components/compare-mark";
 import { ServiceKicker } from "@/components/service-icon";
@@ -110,7 +111,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section section-alt" id="how-we-partner" aria-labelledby="models-title">
+      <DeploymentExample />
+
+      <section className="section" id="how-we-partner" aria-labelledby="models-title">
         <div className="container">
           <div className="with-visual">
             <div className="section-head reveal-group" data-reveal="">
@@ -151,7 +154,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="delivery-title">
+      <section className="section section-alt" aria-labelledby="delivery-title">
         <div className="container">
           <div className="with-visual">
             <div className="section-head reveal-group" data-reveal="">
