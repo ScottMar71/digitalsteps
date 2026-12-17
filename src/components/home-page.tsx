@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { EditorialImage } from "@/components/editorial-image";
+import { ServiceKicker } from "@/components/service-icon";
 import { channelGap, guardrails, partnerModels } from "@/content/partner";
 import { services } from "@/content/services";
 import { links } from "@/content/site";
@@ -27,26 +29,35 @@ export function HomePage() {
             </div>
             <p className="hero-note">Platform-agnostic across SaaS, CCaaS and UCaaS. Partner rates are issued on request.</p>
           </div>
-          <aside className="hero-panel" aria-label="Engagement at a glance">
-            <dl>
-              <div>
-                <dt>Who we work with</dt>
-                <dd>Resellers, MSPs and cloud communications partners</dd>
-              </div>
-              <div>
-                <dt>Where we deliver</dt>
-                <dd>UK on-site and remote live across EMEA</dd>
-              </div>
-              <div>
-                <dt>How you engage</dt>
-                <dd>Per go-live, customer pack, or monthly retainer</dd>
-              </div>
-              <div>
-                <dt>How we appear</dt>
-                <dd>White-label or co-branded</dd>
-              </div>
-            </dl>
-          </aside>
+          <div className="hero-aside">
+            <EditorialImage
+              src="/images/brand-steps-dark.jpg"
+              alt="Frosted glass panels rising in three steps on an ink-navy ground, linked by a fine teal line."
+              preload
+              tone="dark"
+              sizes="(max-width: 979px) calc(100vw - 2rem), 34rem"
+            />
+            <aside className="hero-panel" aria-label="Engagement at a glance">
+              <dl>
+                <div>
+                  <dt>Who we work with</dt>
+                  <dd>Resellers, MSPs and cloud communications partners</dd>
+                </div>
+                <div>
+                  <dt>Where we deliver</dt>
+                  <dd>UK on-site and remote live across EMEA</dd>
+                </div>
+                <div>
+                  <dt>How you engage</dt>
+                  <dd>Per go-live, customer pack, or monthly retainer</dd>
+                </div>
+                <div>
+                  <dt>How we appear</dt>
+                  <dd>White-label or co-branded</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
         </div>
       </section>
 
@@ -86,7 +97,7 @@ export function HomePage() {
           <div className="service-grid">
             {services.map((service) => (
               <article key={service.id} className="service-card">
-                <p className="index">{service.number}</p>
+                <ServiceKicker id={service.id} number={service.number} />
                 <h3>{service.title}</h3>
                 <p>{service.summary}</p>
                 <Link className="more" href={`/services#${service.id}`}>
@@ -100,13 +111,20 @@ export function HomePage() {
 
       <section className="section section-alt" id="how-we-partner" aria-labelledby="models-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Partnership</p>
-            <h2 id="models-title">White-label or co-branded</h2>
-            <p>
-              Choose the model that fits the bid. In both cases you keep the customer relationship, and we do not contact
-              your customer except as you direct.
-            </p>
+          <div className="with-visual">
+            <div className="section-head">
+              <p className="eyebrow">Partnership</p>
+              <h2 id="models-title">White-label or co-branded</h2>
+              <p>
+                Choose the model that fits the bid. In both cases you keep the customer relationship, and we do not contact
+                your customer except as you direct.
+              </p>
+            </div>
+            <EditorialImage
+              src="/images/brand-steps-light.jpg"
+              alt="Three isometric steps in ink navy, slate and teal on a pale grid."
+              sizes="(max-width: 800px) calc(100vw - 2rem), 32rem"
+            />
           </div>
           <div className="compare-grid">
             {partnerModels.map((model) => (
@@ -126,10 +144,17 @@ export function HomePage() {
 
       <section className="section" aria-labelledby="delivery-title">
         <div className="container">
-          <div className="section-head">
-            <p className="eyebrow">Delivery</p>
-            <h2 id="delivery-title">Delivery guardrails</h2>
-            <p>Live teaching, in small groups, on the platform your customer has actually bought.</p>
+          <div className="with-visual">
+            <div className="section-head">
+              <p className="eyebrow">Delivery</p>
+              <h2 id="delivery-title">Delivery guardrails</h2>
+              <p>Live teaching, in small groups, on the platform your customer has actually bought.</p>
+            </div>
+            <EditorialImage
+              src="/images/editorial-remote-training.jpg"
+              alt="A trainer speaking during a live remote session, with a laptop and microphone on the desk."
+              sizes="(max-width: 800px) calc(100vw - 2rem), 32rem"
+            />
           </div>
           <ul className="guardrails">
             {guardrails.map((item) => (

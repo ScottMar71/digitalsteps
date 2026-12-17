@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { ServiceKicker } from "@/components/service-icon";
 import { partnerModels } from "@/content/partner";
 import { services } from "@/content/services";
 import { links } from "@/content/site";
@@ -68,7 +69,7 @@ export default function HowWePartnerPage() {
           <div className="service-grid">
             {services.map((service) => (
               <article key={service.id} className="service-card">
-                <p className="index">{service.number}</p>
+                <ServiceKicker id={service.id} number={service.number} />
                 <h3>{service.title}</h3>
                 <p>{service.fit}</p>
                 <Link className="more" href={`/services#${service.id}`}>
