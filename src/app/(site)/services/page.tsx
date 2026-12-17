@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
+import { ServiceKicker } from "@/components/service-icon";
 import { addOns, services } from "@/content/services";
 import { links } from "@/content/site";
 
@@ -42,7 +43,7 @@ export default function ServicesPage() {
         <div className="container detail-stack">
           {services.map((service) => (
             <article key={service.id} id={service.id} className="detail-block">
-              <p className="index">{service.number}</p>
+              <ServiceKicker id={service.id} number={service.number} />
               <h2>{service.title}</h2>
               <p className="summary">{service.summary}</p>
               <h3>Included</h3>

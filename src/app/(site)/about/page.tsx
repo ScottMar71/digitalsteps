@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
+import { EditorialImage } from "@/components/editorial-image";
 import { principles } from "@/content/partner";
 import { site } from "@/content/site";
 
@@ -27,8 +28,8 @@ export default function AboutPage() {
       </header>
 
       <section className="section">
-        <div className="container">
-          <div className="narrow prose">
+        <div className="container about-layout">
+          <div className="prose">
           <p>
             Digital Steps is a specialist B2B training and enablement company working with SaaS, CCaaS and UCaaS channel
             partners across the UK and EMEA.
@@ -53,6 +54,11 @@ export default function AboutPage() {
             customers actually use.
           </p>
           </div>
+          <EditorialImage
+            src="/images/editorial-workshop.jpg"
+            alt="A small group in a workshop, gathered around a table as a facilitator points to a laptop."
+            sizes="(max-width: 800px) calc(100vw - 2rem), 34rem"
+          />
         </div>
       </section>
 
